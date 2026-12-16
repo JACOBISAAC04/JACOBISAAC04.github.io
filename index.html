@@ -100,7 +100,7 @@ section+section:before,#levels:before{content:"";position:absolute;top:0;left:0;
 /* continue */
 .cont{text-align:center;padding:110px 0 120px}
 .cont h2{font-size:clamp(28px,6vw,72px);color:var(--y);text-shadow:5px 5px 0 var(--m),0 0 40px rgba(255,232,26,.5)}
-.cont .cd{text-shadow:0 0 30px var(--c)}
+#run{display:block;width:min(640px,100%);height:auto;margin:34px auto;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(34,240,255,.35))}
 .cont .cd{font-size:clamp(60px,10vw,120px);color:var(--c);margin:28px 0}
 .cont .btns{justify-content:center;margin-top:50px}
 .term{max-width:640px;margin:0 auto;text-align:left;padding:26px;background:#050505;--bc:var(--c);--bc2:#06555c;display:grid;gap:14px}
@@ -226,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="cont" class="cont"><div class="wrap">
   <h2 class="pf">CONTINUE?</h2>
-  <div class="cd pf" id="cd">9</div>
+  <canvas id="run" width="640" height="140"></canvas>
   <p style="margin-bottom:34px;color:#bbb">Open to internships. Insert coin (or just send a message).</p>
   <form id="msg" class="term pxb">
     <div class="pf tl">&gt; NEW MESSAGE</div>
@@ -289,8 +289,19 @@ addEventListener('scroll',()=>{const s=Math.round(scrollY/2)*10;sc.textContent=p
 addEventListener('click',e=>{const c=document.createElement('div');c.className='coin';c.textContent='+100';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),800)});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const cd=document.getElementById('cd');let n=9,run=false;
-new IntersectionObserver(es=>{if(es[0].isIntersecting&&!run){run=true;setInterval(()=>{n=n>0?n-1:9;cd.textContent=n},1000)}},{threshold:.5}).observe(cd);
+(()=>{const c=document.getElementById('run'),g=c.getContext('2d'),W=640,H=140,G=112;let x=0,vy=0,y=G,sp=[],cn=[],t=0,on=false;
+new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);
+const P=["..XXXX..",".XXXXXX.","XXoXXoXX","XXXXXXXX","XXXooXXX",".XXXXXX.","..X..X..",".XX..XX."];
+function px(a,ox,oy,s,col){a.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){g.fillStyle=ch==='X'?col:'#000';g.fillRect(ox+i*s,oy+j*s,s,s)}}))}
+function f(){requestAnimationFrame(f);if(!on)return;t++;g.clearRect(0,0,W,H);
+ if(t%70===0)sp.push(W);if(t%45===0)cn.push([W,40+Math.random()*30]);
+ sp=sp.map(v=>v-4).filter(v=>v>-20);cn=cn.map(([a,b])=>[a-4,b]).filter(([a])=>a>-10);
+ const near=sp.find(v=>v>70&&v<120);if(near&&y>=G)vy=-11;vy+=.8;y=Math.min(G,y+vy);if(y>=G)vy=0;
+ g.fillStyle='#FFE81A';for(let i=-(t*4%16);i<W;i+=16){g.fillRect(i,G+8,12,4)}
+ g.fillStyle='#FF2E9A';sp.forEach(v=>{for(let k=0;k<4;k++)g.fillRect(v+k*2,G+8-(k+1)*4,16-k*4,4)});
+ cn=cn.filter(([a,b])=>{if(a>78&&a<110&&Math.abs(b-(y-16))<22)return false;g.fillStyle=(t>>3)%2?'#22F0FF':'#FFE81A';g.fillRect(a,b,8,8);return true});
+ px(P,80,y-24,4,'#FFE81A');}
+f()})();
 const clk=document.getElementById('clk'),tk=()=>clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});tk();setInterval(tk,30000);
 const MAIL="jacobisaac778@gmail.com";
 document.getElementById('msg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=document.getElementById('st'),fd=Object.fromEntries(new FormData(f));
