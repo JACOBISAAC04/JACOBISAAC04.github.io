@@ -292,7 +292,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cd=document.getElementById('cd');let n=9,run=false;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!run){run=true;setInterval(()=>{n=n>0?n-1:9;cd.textContent=n},1000)}},{threshold:.5}).observe(cd);
 const clk=document.getElementById('clk'),tk=()=>clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});tk();setInterval(tk,30000);
-const MAIL="YOUR_EMAIL_HERE";
+const MAIL="jacobisaac778@gmail.com";
 document.getElementById('msg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=document.getElementById('st'),fd=Object.fromEntries(new FormData(f));
  if(fd._honey)return;st.style.color='#FFE81A';st.textContent='SENDING...';
  try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:fd.name,email:fd.email,message:fd.message,_subject:'Portfolio message from '+fd.name,_template:'table'})});
