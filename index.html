@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacob Isaac — sees, learns, ships</title>
+<meta name="description" content="Jacob Isaac — CSE student at Amrita. Computer vision, agentic AI and full-stack systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ECE8DE;--ink:#141412;--mute:#6d6a62;--line:#141412;--hot:#FF4F00;--box:#1d5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100;overflow-x:hidden;cursor:crosshair}
+::selection{background:var(--hot);color:var(--paper)}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{padding:0 clamp(16px,3.2vw,48px)}
+/* top bar */
+header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px clamp(16px,3.2vw,48px);border-bottom:1px solid var(--line);background:var(--paper)}
+header nav{display:flex;gap:22px;justify-self:end}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--hot)}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+/* hero */
+.hero{min-height:calc(100vh - 49px);display:grid;grid-template-rows:auto 1fr auto;padding-top:28px;padding-bottom:28px;position:relative}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.name{align-self:center;position:relative;line-height:.8;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(64px,15.5vw,250px);letter-spacing:-.04em;text-transform:uppercase;margin:4vh 0}
+.name span{display:block}
+.name .l2{padding-left:12vw;margin-top:.08em}
+.det{position:absolute;border:2px solid var(--box);pointer-events:none}
+.det b{position:absolute;letter-spacing:0;font-variation-settings:normal;left:-2px;top:-22px;background:var(--box);color:#fff;font:500 11px "IBM Plex Mono",monospace;padding:3px 6px;white-space:nowrap;text-transform:lowercase}
+.det.hot{border-color:var(--hot)}.det.hot b{background:var(--hot)}
+.hero-foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:18px;align-items:end}
+.hero-foot p{font-size:clamp(18px,1.6vw,24px);line-height:1.25;max-width:30ch}
+.hero-foot p em{font-style:normal;background:var(--ink);color:var(--paper);padding:0 .2em}
+/* section heads */
+section{border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:baseline;padding:22px 0 18px}
+.sh h2{font-weight:800;font-variation-settings:"wdth" 120;font-size:clamp(34px,5vw,72px);letter-spacing:-.03em;text-transform:uppercase;line-height:.9}
+/* projects */
+.proj{display:grid;grid-template-columns:120px 1.1fr 1.3fr 160px;gap:20px;padding:26px 0;border-top:1px solid var(--line);position:relative;text-decoration:none;align-items:start}
+.proj h3{font-weight:800;font-variation-settings:"wdth" 110;font-size:clamp(28px,3.4vw,52px);letter-spacing:-.025em;line-height:.95;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.proj .desc{font-size:17px;line-height:1.45;max-width:52ch}
+.proj .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.proj .tags span{border:1px solid var(--ink);padding:3px 7px;border-radius:99px}
+.proj .stat{text-align:right}
+.proj .stat strong{display:block;font-weight:900;font-variation-settings:"wdth" 70;font-size:56px;line-height:.9;letter-spacing:-.02em}
+.proj .stat strong small{font-size:24px}
+.proj:after{content:"";position:absolute;inset:10px -10px;border:2px solid var(--hot);opacity:0;transform:scale(1.02);transition:.25s;pointer-events:none}
+.proj .conf{position:absolute;top:-1px;left:-10px;background:var(--hot);color:var(--paper);padding:3px 7px;opacity:0;transition:.25s;z-index:2}
+.proj:hover:after{opacity:1;transform:none}
+.proj:hover .conf{opacity:1;top:-12px}
+.proj:hover h3{transform:translateX(10px)}
+.wip{color:var(--hot)}
+/* small projects */
+.minis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.mini{padding:20px 20px 24px 0;border-right:1px solid var(--line);text-decoration:none;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.mini+.mini{padding-left:20px}.mini:last-child{border-right:0}
+.mini h4{font-weight:700;font-variation-settings:"wdth" 105;font-size:22px;letter-spacing:-.01em;line-height:1.05}
+.mini p{font-size:14px;line-height:1.4;color:var(--mute)}
+.mini:hover h4{color:var(--hot)}
+/* experience */
+.job{display:grid;grid-template-columns:120px 1fr 1.3fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.job h3{font-weight:800;font-variation-settings:"wdth" 115;font-size:clamp(26px,3vw,44px);letter-spacing:-.025em;line-height:.95}
+.job .role{margin-top:8px}
+.job p{font-size:17px;line-height:1.45;max-width:54ch}
+/* stack ticker */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper)}
+.ticker div{display:flex;gap:42px;white-space:nowrap;padding:18px 0;width:max-content;animation:tick 40s linear infinite;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.02em}
+.ticker div span:nth-child(3n){color:var(--hot)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stack{display:grid;grid-template-columns:120px repeat(3,1fr);gap:20px;padding:26px 0 40px}
+.stack h4{margin-bottom:10px}
+.stack p{font-size:19px;line-height:1.5}
+/* about/now */
+.now{display:grid;grid-template-columns:120px 1.4fr 1fr;gap:20px;padding:10px 0 46px}
+.now .big{font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.015em;font-weight:500}
+.now ul{list-style:none}
+.now li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:12px}
+/* contact */
+.contact{padding:50px 0 30px}
+.contact a.huge{display:block;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(48px,11vw,180px);letter-spacing:-.045em;line-height:.85;text-transform:uppercase;text-decoration:none}
+.contact a.huge:hover{color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.links a{border:1px solid var(--ink);padding:12px 18px;text-decoration:none;border-radius:99px}
+.links a:hover{background:var(--ink);color:var(--paper)}
+footer{display:flex;justify-content:space-between;padding:18px clamp(16px,3.2vw,48px);border-top:1px solid var(--line)}
+/* tracker cursor */
+#trk{position:fixed;opacity:0;width:46px;height:46px;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#trk:before,#trk:after{content:"";position:absolute;inset:0;border:2px solid var(--hot);clip-path:polygon(0 0,30% 0,30% 2px,2px 2px,2px 30%,0 30%,0 0,100% 0,100% 30%,calc(100% - 2px) 30%,calc(100% - 2px) 2px,70% 2px,70% 0,100% 0,100% 100%,70% 100%,70% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 70%,100% 70%,100% 100%,0 100%,0 70%,2px 70%,2px calc(100% - 2px),30% calc(100% - 2px),30% 100%,0 100%)}
+#trk span{position:absolute;left:0;top:calc(100% + 4px);font:500 10px "IBM Plex Mono",monospace;color:var(--hot);white-space:nowrap}
+#trk.on{width:70px;height:70px}
+@media (hover:none){#trk{display:none}body{cursor:auto}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){
+ header{grid-template-columns:1fr auto}header .mid{display:none}header nav{gap:14px}
+ .hero-foot,.sh,.proj,.job,.stack,.now{grid-template-columns:1fr}
+ .sh .mono:first-child,.proj>.mono,.job>.mono:first-child,.stack>.mono,.now>.mono{display:none}
+ .proj .stat{text-align:left}.minis{grid-template-columns:1fr 1fr}
+ .mini:nth-child(2){border-right:0}.mini:nth-child(3){padding-left:0}.mini:nth-child(n+3){border-top:1px solid var(--line)}
+ .name .l2{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="trk"><span>tracking…</span></div>
+
+<header class="mono">
+  <div class="rec"><i></i>Live · Kerala, IN</div>
+  <div class="mid">Jacob Isaac / Portfolio 2026</div>
+  <nav><a href="#work">Work</a><a href="#exp">Exp</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero wrap" style="border-top:0">
+  <div class="hero-meta mono">
+    <span>[frame 0001]</span>
+    <span>B.Tech CSE · Amrita Vishwa Vidyapeetham · Class of 2027</span>
+    <span id="clock">IST --:--:--</span>
+  </div>
+  <h1 class="name" id="name">
+    <span class="l1">Jacob</span>
+    <span class="l2">Isaac</span>
+  </h1>
+  <div class="hero-foot">
+    <p>I build software that <em>sees</em>, learns and gets shipped: detection pipelines, AI agents, and the full-stack systems around them.</p>
+    <div class="mono">Focus<br>Computer vision<br>Agentic AI<br>Full-stack</div>
+    <div class="mono" style="text-align:right">Open to internships<br>↓ scroll to track</div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="sh"><span class="mono">01 /</span><h2>Selected work</h2><span class="mono">4 objects detected</span></div>
+
+  <a class="proj reveal" href="https://github.com/JACOBISAAC04/SafePaws" target="_blank" rel="noopener">
+    <span class="conf mono">project · conf 0.95</span>
+    <span class="mono">A — 2026</span>
+    <h3>SafePaws</h3>
+    <div><p class="desc">Watches street-camera video, detects and tracks stray dogs, classifies each as calm or aggressive, and flags threats to nearby people: proximity, running dogs, packs forming.</p>
+      <div class="tags mono"><span>YOLOv8</span><span>ByteTrack</span><span>ResNet50V2</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span></div></div>
+    <div class="stat"><strong>93<small>%</small></strong><span class="mono">behaviour val. acc.</span></div>
+  </a>
+
+  <a class="proj reveal" href="https://github.com/JACOBISAAC04/FieldOps" target="_blank" rel="noopener">
+    <span class="conf mono">project · conf 0.93</span>
+    <span class="mono">B — 2026</span>
+    <h3>FieldOps</h3>
+    <div><p class="desc">Equipment and maintenance platform for industrial field operations: work orders, engineer management, risk analytics, RBAC and production monitoring. Deployed on Render with Supabase.</p>
+      <div class="tags mono"><span>Spring Boot</span><span>Angular</span><span>Go</span><span>PostgreSQL</span><span>Docker</span><span>GH Actions</span></div></div>
+    <div class="stat"><strong>3</strong><span class="mono">deployed services</span></div>
+  </a>
+
+  <a class="proj reveal" href="https://github.com/JACOBISAAC04/Bullseye.Ai" target="_blank" rel="noopener">
+    <span class="conf mono">project · tracking…</span>
+    <span class="mono">C — <span class="wip">in progress</span></span>
+    <h3>Bullseye.Ai</h3>
+    <div><p class="desc">An adaptive, agentic basketball shooting coach. It analyses your shot from video and gives personalised feedback that adjusts as you improve. Being built as a deployed web app.</p>
+      <div class="tags mono"><span>Computer vision</span><span>Agentic AI</span><span>Web</span><span>Azure</span></div></div>
+    <div class="stat"><strong class="wip">WIP</strong><span class="mono">shipping soon</span></div>
+  </a>
+
+  <a class="proj reveal" href="https://github.com/JACOBISAAC04/skylark-bi-agent" target="_blank" rel="noopener">
+    <span class="conf mono">project · conf 0.91</span>
+    <span class="mono">D — 2026</span>
+    <h3>Skylark BI Agent</h3>
+    <div><p class="desc">A business-intelligence agent over Monday.com data. It answers plain-English questions across sales, operations, billing and collections, with cross-board analysis behind a Streamlit UI.</p>
+      <div class="tags mono"><span>Python</span><span>LLM agent</span><span>Streamlit</span><span>Monday.com API</span></div></div>
+    <div class="stat"><strong>4</strong><span class="mono">business domains</span></div>
+  </a>
+
+  <div class="minis">
+    <a class="mini" href="https://github.com/JACOBISAAC04/vehicle-detection-yolo" target="_blank" rel="noopener"><h4>Vehicle Detection ↗</h4><p>YOLOv8 pipeline that counts cars and trucks in traffic footage, with annotated video and GIF output.</p><span class="mono">YOLOv8 · OpenCV</span></a>
+    <a class="mini" href="https://github.com/JACOBISAAC04/Docker-Cloud-Computing-Project" target="_blank" rel="noopener"><h4>DevMetrics ↗</h4><p>Real-time developer analytics dashboard, fully containerised.</p><span class="mono">React · Flask · Docker</span></a>
+    <a class="mini" href="https://github.com/JACOBISAAC04/MCP_Hackathon" target="_blank" rel="noopener"><h4>Nova Forge ↗</h4><p>Hackathon build exploring the Model Context Protocol.</p><span class="mono">MCP · Hackathon</span></a>
+    <a class="mini" href="https://github.com/JACOBISAAC04/neetcode-submissions" target="_blank" rel="noopener"><h4>NeetCode 150 ↗</h4><p>Working through the NeetCode 150 problem set, solutions in Java.</p><span class="mono">DSA · Java</span></a>
+  </div>
+</section>
+
+<section id="exp" class="wrap">
+  <div class="sh"><span class="mono">02 /</span><h2>Experience</h2><span class="mono">2 records</span></div>
+  <div class="job reveal">
+    <span class="mono">Aug–Dec 2025</span>
+    <div><h3>AECOM</h3><div class="role mono">Software Engineering Intern · Remote</div></div>
+    <p>Worked on an AI-powered predictive maintenance system for the Kochi Water Metro, doing software development and system integration to improve operational efficiency.</p>
+  </div>
+  <div class="job reveal">
+    <span class="mono">Apr–May 2025</span>
+    <div><h3>Firmusoft Solutions</h3><div class="role mono">AI &amp; ML Intern · On-site</div></div>
+    <p>Built a YOLOv8 vehicle detection and counting system for traffic footage, producing real-time annotated video and GIFs with Python and OpenCV.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="ticker"><div id="tk"></div></div>
+  <div class="wrap">
+    <div class="stack">
+      <span class="mono">03 / Stack</span>
+      <div><h4 class="mono">Languages</h4><p>Python, Java, JavaScript, Go, C, SQL</p></div>
+      <div><h4 class="mono">AI · Vision</h4><p>PyTorch, TensorFlow, YOLOv8, ByteTrack, OpenCV, NumPy, Pandas</p></div>
+      <div><h4 class="mono">Systems · Web</h4><p>Spring Boot, Angular, React, FastAPI, Flask, PostgreSQL, Docker, GitHub Actions, Linux</p></div>
+    </div>
+    <div class="now">
+      <span class="mono">04 / Now</span>
+      <p class="big">Shipping Bullseye.Ai, going deeper on PyTorch, object tracking and model deployment (ONNX/TensorRT), and playing basketball when I'm not coding.</p>
+      <ul class="mono"><li><span>Degree</span><span>B.Tech CSE</span></li><li><span>Campus</span><span>Amritapuri</span></li><li><span>Graduating</span><span>Jul 2027</span></li><li><span>Status</span><span style="color:var(--hot)">Available</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <span class="mono">05 / Contact — let's build something</span>
+  <a class="huge" href="https://www.linkedin.com/in/jacob-isaac-137426291/" target="_blank" rel="noopener">Say hi ↗</a>
+  <div class="links mono">
+    <a href="https://www.linkedin.com/in/jacob-isaac-137426291/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/JACOBISAAC04" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="mono"><span>© 2026 Jacob Isaac</span><span id="fr">frame 0001</span></footer>
+
+<script>
+// ticker
+const words=["Computer Vision","Agentic AI","PyTorch","YOLOv8","Spring Boot","Go","Docker","Full-Stack","OpenCV","Angular"];
+document.getElementById('tk').innerHTML=[...words,...words].map(w=>`<span>${w}</span><span>✕</span>`).join('');
+// clock
+const ck=document.getElementById('clock');
+setInterval(()=>{ck.textContent='IST '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})},1000);
+// detection boxes on name
+function boxes(){
+  document.querySelectorAll('.det').forEach(d=>d.remove());
+  const n=document.getElementById('name'),nr=n.getBoundingClientRect();
+  [['.l1','person 0.98',''],['.l2','builder 0.96','hot']].forEach(([s,t,c],i)=>{
+    const el=n.querySelector(s),r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect();
+    const d=document.createElement('div');d.className='det '+c;
+    Object.assign(d.style,{left:(b.left-nr.left-10)+'px',top:(b.top-nr.top-4)+'px',width:(b.width+20)+'px',height:(b.height+4)+'px'});
+    d.innerHTML=`<b>${t}</b>`;n.appendChild(d);
+  });
+}
+document.fonts.ready.then(boxes);addEventListener('resize',boxes);
+// tracker cursor
+const trk=document.getElementById('trk'),lbl=trk.querySelector('span');let x=0,y=0,tx=0,ty=0,id=1;
+addEventListener('mousemove',e=>{trk.style.opacity=1;tx=e.clientX;ty=e.clientY;const a=e.target.closest('a');trk.classList.toggle('on',!!a);lbl.textContent=a?'link · open':'id:'+id+' · tracking'});
+(function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;trk.style.left=x+'px';trk.style.top=y+'px';requestAnimationFrame(loop)})();
+// reveal + frame counter
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const fr=document.getElementById('fr');
+addEventListener('scroll',()=>{const f=Math.round(scrollY/4)+1;fr.textContent='frame '+String(f).padStart(4,'0');id=1+Math.floor(scrollY/600)});
+</script>
+</body>
+</html>
