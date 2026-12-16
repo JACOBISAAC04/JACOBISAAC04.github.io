@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#1F2BFF">
+<meta name="theme-color" content="#0A0C0A">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jacob Isaac — sees, learns, ships</title>
 <meta name="description" content="Jacob Isaac — CSE student at Amrita. Computer vision, agentic AI and full-stack systems.">
@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#1F2BFF;--ink:#F3F1E8;--mute:#C3C7FF;--line:#F3F1E8;--hot:#D9FF3B;--box:#FF6EC7}
+:root{--paper:#0A0C0A;--ink:#E6EEE3;--mute:#7E8C7F;--line:#2A322B;--hot:#3DFF8A;--box:#1FA35C}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100;overflow-x:hidden;cursor:crosshair}
 ::selection{background:var(--hot);color:var(--paper)}
 a{color:inherit}
 .mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{padding:0 clamp(16px,3.2vw,48px)}
 /* top bar */
 header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px clamp(16px,3.2vw,48px);border-bottom:1px solid var(--line);background:var(--paper)}
@@ -34,11 +34,11 @@ header nav a:hover{color:var(--hot)}
 .name span{display:block}
 .name .l2{padding-left:12vw;margin-top:.08em}
 .det{position:absolute;border:2px solid var(--box);pointer-events:none}
-.det b{position:absolute;letter-spacing:0;font-variation-settings:normal;left:-2px;top:-22px;background:var(--box);color:#fff;font:500 11px "IBM Plex Mono",monospace;padding:3px 6px;white-space:nowrap;text-transform:lowercase}
-.det.hot{border-color:var(--hot)}.det.hot b{background:var(--hot);color:#1F2BFF}
+.det b{color:#0A0C0A!important;position:absolute;letter-spacing:0;font-variation-settings:normal;left:-2px;top:-22px;background:var(--box);color:#fff;font:500 11px "IBM Plex Mono",monospace;padding:3px 6px;white-space:nowrap;text-transform:lowercase}
+.det.hot{border-color:var(--hot)}.det.hot b{background:var(--hot);color:#0A0C0A}
 .hero-foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:18px;align-items:end}
 .hero-foot p{font-size:clamp(18px,1.6vw,24px);line-height:1.25;max-width:30ch}
-.hero-foot p em{font-style:normal;background:var(--ink);color:var(--paper);padding:0 .2em}
+.hero-foot p em{font-style:normal;background:var(--hot);color:var(--paper);padding:0 .2em}
 /* section heads */
 section{border-top:1px solid var(--line)}
 .sh{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:baseline;padding:22px 0 18px}
@@ -48,7 +48,7 @@ section{border-top:1px solid var(--line)}
 .proj h3{font-weight:800;font-variation-settings:"wdth" 110;font-size:clamp(28px,3.4vw,52px);letter-spacing:-.025em;line-height:.95;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .proj .desc{font-size:17px;line-height:1.45;max-width:52ch}
 .proj .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.proj .tags span{border:1px solid var(--ink);padding:3px 7px;border-radius:99px}
+.proj .tags span{border:1px solid var(--line);color:var(--hot);padding:3px 7px;border-radius:99px}
 .proj .stat{text-align:right}
 .proj .stat strong{display:block;font-weight:900;font-variation-settings:"wdth" 70;font-size:56px;line-height:.9;letter-spacing:-.02em}
 .proj .stat strong small{font-size:24px}
@@ -71,9 +71,9 @@ section{border-top:1px solid var(--line)}
 .job .role{margin-top:8px}
 .job p{font-size:17px;line-height:1.45;max-width:54ch}
 /* stack ticker */
-.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper)}
+.ticker{overflow:hidden;background:var(--hot);color:#0A0C0A}
 .ticker div{display:flex;gap:42px;white-space:nowrap;padding:18px 0;width:max-content;animation:tick 40s linear infinite;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.02em}
-.ticker div span:nth-child(3n){color:var(--box)}
+.ticker div span:nth-child(3n){color:transparent;-webkit-text-stroke:1.5px #0A0C0A}
 @keyframes tick{to{transform:translateX(-50%)}}
 .stack{display:grid;grid-template-columns:120px repeat(3,1fr);gap:20px;padding:26px 0 40px}
 .stack h4{margin-bottom:10px}
@@ -88,8 +88,8 @@ section{border-top:1px solid var(--line)}
 .contact a.huge{display:block;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(48px,11vw,180px);letter-spacing:-.045em;line-height:.85;text-transform:uppercase;text-decoration:none}
 .contact a.huge:hover{color:var(--hot)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.links a{border:1px solid var(--ink);padding:12px 18px;text-decoration:none;border-radius:99px}
-.links a:hover{background:var(--ink);color:var(--paper)}
+.links a{border:1px solid var(--line);padding:12px 18px;text-decoration:none;border-radius:99px}
+.links a:hover{background:var(--hot);color:var(--paper);border-color:var(--hot)}
 footer{display:flex;justify-content:space-between;padding:18px clamp(16px,3.2vw,48px);border-top:1px solid var(--line)}
 /* tracker cursor */
 #trk{position:fixed;opacity:0;width:46px;height:46px;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s}
