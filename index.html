@@ -332,8 +332,9 @@ const MAIL="jacobisaac778@gmail.com";
 document.getElementById('msg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=document.getElementById('st'),fd=Object.fromEntries(new FormData(f));
  if(fd._honey)return;st.style.color='#FFE81A';st.textContent='SENDING...';
  try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:fd.name,email:fd.email,message:fd.message,_subject:'Portfolio message from '+fd.name,_template:'table'})});
-  const j=await r.json();if(r.ok&&String(j.success)==='true'){st.style.color='#3BFF6B';st.textContent='MESSAGE SENT! +1000';f.reset()}else throw 0}
- catch{st.style.color='#FF2E9A';st.textContent='SEND FAILED. TRY LINKEDIN.'}});
+  const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)==='true'){st.style.color='#3BFF6B';st.textContent='MESSAGE SENT! +1000';f.reset()}
+  else{st.style.color='#FF2E9A';st.style.fontFamily='VT323,monospace';st.style.fontSize='20px';st.textContent='Not sent: '+(j.message||('error '+r.status))}}
+ catch{st.style.color='#FF2E9A';st.textContent='NETWORK ERROR. TRY AGAIN OR USE LINKEDIN.'}});
 (()=>{const c=document.getElementById('hoop'),g=c.getContext('2d'),W=480,H=300,S=6,mk=document.getElementById('made');let on=false,t=0,n=0,sh=null,net=0,pop=0;
 new IntersectionObserver(e=>on=e[0].isIntersecting).observe(c);
 const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
