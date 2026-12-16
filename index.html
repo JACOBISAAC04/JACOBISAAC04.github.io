@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#1F2BFF">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jacob Isaac — sees, learns, ships</title>
 <meta name="description" content="Jacob Isaac — CSE student at Amrita. Computer vision, agentic AI and full-stack systems.">
@@ -9,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#ECE8DE;--ink:#141412;--mute:#6d6a62;--line:#141412;--hot:#FF4F00;--box:#1d5cff}
+:root{--paper:#1F2BFF;--ink:#F3F1E8;--mute:#C3C7FF;--line:#F3F1E8;--hot:#D9FF3B;--box:#FF6EC7}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100;overflow-x:hidden;cursor:crosshair}
@@ -34,7 +35,7 @@ header nav a:hover{color:var(--hot)}
 .name .l2{padding-left:12vw;margin-top:.08em}
 .det{position:absolute;border:2px solid var(--box);pointer-events:none}
 .det b{position:absolute;letter-spacing:0;font-variation-settings:normal;left:-2px;top:-22px;background:var(--box);color:#fff;font:500 11px "IBM Plex Mono",monospace;padding:3px 6px;white-space:nowrap;text-transform:lowercase}
-.det.hot{border-color:var(--hot)}.det.hot b{background:var(--hot)}
+.det.hot{border-color:var(--hot)}.det.hot b{background:var(--hot);color:#1F2BFF}
 .hero-foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:18px;align-items:end}
 .hero-foot p{font-size:clamp(18px,1.6vw,24px);line-height:1.25;max-width:30ch}
 .hero-foot p em{font-style:normal;background:var(--ink);color:var(--paper);padding:0 .2em}
@@ -72,7 +73,7 @@ section{border-top:1px solid var(--line)}
 /* stack ticker */
 .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper)}
 .ticker div{display:flex;gap:42px;white-space:nowrap;padding:18px 0;width:max-content;animation:tick 40s linear infinite;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(28px,4vw,56px);text-transform:uppercase;letter-spacing:-.02em}
-.ticker div span:nth-child(3n){color:var(--hot)}
+.ticker div span:nth-child(3n){color:var(--box)}
 @keyframes tick{to{transform:translateX(-50%)}}
 .stack{display:grid;grid-template-columns:120px repeat(3,1fr);gap:20px;padding:26px 0 40px}
 .stack h4{margin-bottom:10px}
