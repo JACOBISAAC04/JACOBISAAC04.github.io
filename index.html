@@ -328,7 +328,7 @@ function f(){requestAnimationFrame(f);if(!on)return;t++;g.clearRect(0,0,W,H);
  px(P,80,y-24,4,'#FFE81A');}
 f()})();
 const clk=document.getElementById('clk'),tk=()=>clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});tk();setInterval(tk,30000);
-const MAIL="jacobisaac778@gmail.com";
+const MAIL="c5b17d588cd43fbacd1e38cb2077277b";
 document.getElementById('msg').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=document.getElementById('st'),fd=Object.fromEntries(new FormData(f));
  if(fd._honey)return;st.style.color='#FFE81A';st.textContent='SENDING...';
  try{const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:fd.name,email:fd.email,message:fd.message,_subject:'Portfolio message from '+fd.name,_template:'table'})});
