@@ -44,9 +44,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;bac
 @keyframes scan{from{top:-30%}to{top:100%}}
 .pc-img img{position:relative;z-index:1;display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(138,60,255,.7))}
 .pc-name{background:var(--y);color:#000;text-align:center;font-size:12px;padding:8px;margin-top:10px}
-.pc-stats{list-style:none;margin-top:10px;font-size:19px}
-.pc-stats li{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed #262626;padding:3px 2px}
-.pc-stats span{color:#777}.pc-stats b{color:var(--c);font-weight:400;text-align:right}
+.pc-sh{font-size:8px;color:var(--m);margin-top:12px}
+.pc-stats{list-style:none;margin-top:6px;font-size:19px}
+.pc-stats li{display:flex;justify-content:flex-start;gap:8px;border-bottom:2px dashed #262626;padding:3px 2px}
+.pc-stats span{color:var(--y)}.pc-stats b{color:var(--c);font-weight:400}
 .coinins{margin-top:34px;font-size:11px;color:var(--m)}
 .p1{color:var(--c);font-size:12px;margin-bottom:22px}
 h1{font-size:clamp(40px,9vw,124px);color:var(--y);text-shadow:5px 5px 0 var(--m),10px 10px 0 var(--p),0 0 40px rgba(255,232,26,.55);letter-spacing:4px;line-height:1.12;animation:fl 4s steps(1) infinite}
@@ -174,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="pc-top pf"><span>SELECT PLAYER</span><span class="blink">▶ READY</span></div>
         <div class="pc-img"><img src="jacob-pixel.png" alt="Pixel-art portrait of Jacob Isaac" width="68" height="80"></div>
         <div class="pc-name pf">P1 · JACOB</div>
-        <ul class="pc-stats"><li><span>CLASS</span><b>ENGINEER</b></li><li><span>SPECIAL</span><b>COMPUTER VISION</b></li><li><span>TEAM</span><b>CAPTAIN · AMRITA</b></li></ul>
+        <div class="pc-sh pf">STRENGTHS</div><ul class="pc-stats"><li><span>▸</span><b>LEADERSHIP</b></li><li><span>▸</span><b>TEAMWORK</b></li><li><span>▸</span><b>COMMUNICATION</b></li><li><span>▸</span><b>PROBLEM SOLVING</b></li></ul>
       </div>
       <div class="htxt">
       <div class="p1 pf">PLAYER 1 · CLASS OF 2027</div>
