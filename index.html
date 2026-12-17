@@ -33,8 +33,20 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;bac
 .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 48% 52% at center,rgba(0,0,0,.94) 0 45%,rgba(0,0,0,.6) 70%,transparent 100%)}
 #maze{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 .hero .wrap{position:relative;z-index:2;width:100%}
-.panel{text-align:center;margin:0 auto;max-width:860px}
-.panel .btns{justify-content:center}
+.panel{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;margin:0 auto;max-width:1100px}
+.htxt{text-align:left}.htxt .tag{margin-left:0}
+.pcard{background:#07031a;--bc:var(--y);--bc2:#5a5100;padding:14px;animation:bob2 2.4s steps(2) infinite}
+@keyframes bob2{50%{transform:translateY(-6px)}}
+.pc-top{display:flex;justify-content:space-between;font-size:8px;color:var(--c);margin-bottom:10px}
+.pc-img{position:relative;background:radial-gradient(circle at 50% 40%,#3a1c7a 0,#12062b 60%,#07031a 100%);border:3px solid #2a1659;overflow:hidden;line-height:0}
+.pc-img:before{content:"";position:absolute;inset:0;background:linear-gradient(#1d0f44 1px,transparent 1px) 0 0/100% 12px,linear-gradient(90deg,#1d0f44 1px,transparent 1px) 0 0/12px 100%;opacity:.7}
+.pc-img:after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(transparent,rgba(34,240,255,.18),transparent);animation:scan 3s linear infinite}
+@keyframes scan{from{top:-30%}to{top:100%}}
+.pc-img img{position:relative;z-index:1;display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 10px rgba(138,60,255,.7))}
+.pc-name{background:var(--y);color:#000;text-align:center;font-size:12px;padding:8px;margin-top:10px}
+.pc-stats{list-style:none;margin-top:10px;font-size:19px}
+.pc-stats li{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed #262626;padding:3px 2px}
+.pc-stats span{color:#777}.pc-stats b{color:var(--c);font-weight:400;text-align:right}
 .coinins{margin-top:34px;font-size:11px;color:var(--m)}
 .p1{color:var(--c);font-size:12px;margin-bottom:22px}
 h1{font-size:clamp(40px,9vw,124px);color:var(--y);text-shadow:5px 5px 0 var(--m),10px 10px 0 var(--p),0 0 40px rgba(255,232,26,.55);letter-spacing:4px;line-height:1.12;animation:fl 4s steps(1) infinite}
@@ -141,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .levels,.inv,.court{grid-template-columns:1fr}
  .bonus,.stats{grid-template-columns:1fr 1fr}
  .ach{grid-template-columns:56px 1fr}.ach .when{grid-column:2;text-align:left}.ach .ico{width:56px;height:56px}
- .panel{padding:0 6px}.hero:after{background:radial-gradient(ellipse 90% 60% at center,rgba(0,0,0,.95) 0 55%,rgba(0,0,0,.6) 80%,transparent 100%)}
+ .hero{padding:36px 0 60px}.panel{padding:0 6px;grid-template-columns:1fr;gap:30px}.htxt{text-align:center}.htxt .tag{margin-left:auto}.htxt .btns{justify-content:center}.pcard{width:230px;margin:0 auto}.hero:after{background:radial-gradient(ellipse 90% 60% at center,rgba(0,0,0,.95) 0 55%,rgba(0,0,0,.6) 80%,transparent 100%)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -158,6 +170,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <canvas id="maze"></canvas>
   <div class="wrap">
     <div class="panel">
+      <div class="pcard pxb">
+        <div class="pc-top pf"><span>SELECT PLAYER</span><span class="blink">▶ READY</span></div>
+        <div class="pc-img"><img src="jacob-pixel.png" alt="Pixel-art portrait of Jacob Isaac" width="68" height="80"></div>
+        <div class="pc-name pf">P1 · JACOB</div>
+        <ul class="pc-stats"><li><span>CLASS</span><b>ENGINEER</b></li><li><span>SPECIAL</span><b>COMPUTER VISION</b></li><li><span>TEAM</span><b>CAPTAIN · AMRITA</b></li></ul>
+      </div>
+      <div class="htxt">
       <div class="p1 pf">PLAYER 1 · CLASS OF 2027</div>
       <h1 class="pf">JACOB<br>ISAAC</h1>
       <p class="tag">CSE @ Amrita Vishwa Vidyapeetham. I build software that <span>sees</span>, learns and ships: computer vision, agentic AI and full-stack systems.</p>
@@ -166,6 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <a class="btn alt" href="https://github.com/JACOBISAAC04" target="_blank" rel="noopener">GITHUB</a>
       </div>
       <div class="coinins pf blink">INSERT COIN TO CONTINUE</div>
+      </div>
     </div>
   </div>
   <svg class="sprite" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
