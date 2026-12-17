@@ -94,21 +94,28 @@ section+section:before,#levels:before{content:"";position:absolute;top:0;left:0;
 .cap h3{font-size:clamp(16px,1.9vw,22px);color:var(--o);text-shadow:0 0 18px rgba(255,138,26,.5)}
 .cap .role{font-size:10px;color:var(--y)}
 .cap p{font-size:23px;color:#cfcfcf}
-.arena{position:relative;background:#050505;--bc:var(--o);--bc2:#6b3300;padding:10px}
+.arena{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;cursor:pointer;position:relative;background:#050505;--bc:var(--o);--bc2:#6b3300;padding:10px}
 #hoop{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer;touch-action:manipulation;outline:none}
 .arena .how{font-size:20px;color:#888;padding:8px 6px 2px}.arena .how b{color:#3BFF6B;font-weight:400}
 .sb{position:absolute;top:22px;left:24px;font-size:10px;color:#aaa}.sb b{color:var(--o);font-weight:400}
 /* inventory */
 .inv{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.bag{padding:22px;background:#050505;--bc:var(--p);--bc2:#2c1157}
-.bag h3{font-size:11px;color:var(--y);margin-bottom:18px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.slots span{border:2px solid #2e2e2e;padding:8px 6px;font-size:20px;text-align:center;background:#0b0b0b}
-.slots span:hover{border-color:var(--y);color:var(--y)}
-.stats{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.stats div{border-top:4px solid var(--y);padding-top:14px}
-.stats b{display:block;font-family:"Press Start 2P";font-weight:400;font-size:clamp(18px,2.4vw,28px);color:var(--y);margin-bottom:10px}
-.stats span{font-size:20px;color:#aaa}
+.bag{padding:0;background:#050505;--bc:var(--k);display:flex;flex-direction:column}
+.bag:nth-child(1){--k:#FFE81A;--bc2:#5a5100}.bag:nth-child(2){--k:#22F0FF;--bc2:#06555c}.bag:nth-child(3){--k:#FF2E9A;--bc2:#5c0d36}
+.bag h3{display:flex;justify-content:space-between;align-items:center;background:var(--k);color:#000;font-size:11px;padding:12px 14px}
+.bag h3:after{content:"_ ▢ x";font-size:9px;letter-spacing:4px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;flex:1;background:repeating-linear-gradient(45deg,#070707 0 6px,#0a0a0a 6px 12px)}
+.slots span{position:relative;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;padding:0 2px 8px;font-size:18px;color:#aaa;background:#0c0c0c;border:3px solid #262626;box-shadow:inset 4px 4px 0 #181818,inset -4px -4px 0 #000;overflow:hidden;cursor:default;transition:transform .12s steps(2),border-color .12s,color .12s,box-shadow .12s;transform:scale(.6);opacity:0}
+.bag.in .slots span{animation:popin .35s steps(4) forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes popin{to{transform:none;opacity:1}}
+.slots span:before{content:attr(data-g);position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);font-family:"Press Start 2P";font-size:clamp(14px,1.6vw,20px);color:var(--k);text-shadow:3px 3px 0 #000,0 0 14px var(--k)}
+.slots span:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);animation:shine 5s steps(14) infinite;animation-delay:calc(var(--i)*.3s);pointer-events:none}
+@keyframes shine{0%,75%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.slots span:hover{border-color:var(--k);color:#fff;box-shadow:0 0 18px var(--k),inset 4px 4px 0 #181818,inset -4px -4px 0 #000;transform:translateY(-4px)!important}
+.slots span:hover:before{animation:wob .5s steps(2) infinite}
+@keyframes wob{50%{transform:translate(-50%,-62%)}}
+.bag .foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:3px solid #1c1c1c;font-size:9px;color:#666}
+.bag .foot b{color:var(--k);font-weight:400}
 /* continue */
 .cont{text-align:center;padding:110px 0 120px}
 .cont h2{font-size:clamp(28px,6vw,72px);color:var(--y);text-shadow:5px 5px 0 var(--m),0 0 40px rgba(255,232,26,.5)}
@@ -237,16 +244,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p>Basketball player and captain of the Amrita Vishwa Vidyapeetham, Amritapuri campus basketball team. Leading on the court is where I learned teamwork, calling plays under pressure and keeping a squad together. It's also why I'm building Bullseye.Ai.</p>
       <div class="chips"><span>Captain</span><span>Leadership</span><span>Teamwork</span></div>
     </div>
-    <div class="arena pxb reveal"><canvas id="hoop" width="480" height="300"></canvas><div class="how"><b>How to play:</b> press and hold on the court (or hold Space) to charge the power bar, then let go when it's in the <b>green</b>. 3 in a row = ON FIRE (x2 points).</div></div>
+    <div class="arena pxb reveal"><canvas id="hoop" width="480" height="300"></canvas><div class="how"><b>How to play:</b> press and hold anywhere in this box (or hold Space) to charge the power bar, then let go when it's in the <b>green</b>. 3 in a row = ON FIRE (x2 points).</div></div>
   </div>
 </div></section>
 
 <section id="inv"><div class="wrap">
   <div class="sh"><h2 class="pf"><small>LOADOUT</small>INVENTORY</h2><span class="hint">// equipped skills</span></div>
   <div class="inv">
-    <div class="bag pxb reveal"><h3 class="pf">LANGUAGES</h3><div class="slots"><span>Python</span><span>Java</span><span>JS</span><span>Go</span><span>C</span><span>SQL</span></div></div>
-    <div class="bag pxb reveal"><h3 class="pf">AI · VISION</h3><div class="slots"><span>PyTorch</span><span>TensorFlow</span><span>YOLOv8</span><span>ByteTrack</span><span>OpenCV</span><span>Pandas</span></div></div>
-    <div class="bag pxb reveal"><h3 class="pf">SYSTEMS</h3><div class="slots"><span>Spring</span><span>Angular</span><span>React</span><span>FastAPI</span><span>Postgres</span><span>Docker</span></div></div>
+    <div class="bag pxb reveal"><h3 class="pf">LANGUAGES</h3><div class="slots"><span>Python</span><span>Java</span><span>JS</span><span>Go</span><span>C</span><span>SQL</span></div><div class="foot pf"><span>6/6 SLOTS</span><b>EQUIPPED</b></div></div>
+    <div class="bag pxb reveal"><h3 class="pf">AI · VISION</h3><div class="slots"><span>PyTorch</span><span>TensorFlow</span><span>YOLOv8</span><span>ByteTrack</span><span>OpenCV</span><span>Pandas</span></div><div class="foot pf"><span>6/6 SLOTS</span><b>EQUIPPED</b></div></div>
+    <div class="bag pxb reveal"><h3 class="pf">SYSTEMS</h3><div class="slots"><span>Spring</span><span>Angular</span><span>React</span><span>FastAPI</span><span>Postgres</span><span>Docker</span></div><div class="foot pf"><span>6/6 SLOTS</span><b>EQUIPPED</b></div></div>
   </div>
 </div></section>
 
@@ -403,11 +410,13 @@ function draw(){g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.
   if(!played){R(W/2-w/2-12,FL+10,w+24,22,'#FFE81A');g.fillStyle='#000'}else g.fillStyle=(t>>5)%2?'#F4F4F4':'#22F0FF';g.fillText(msg,W/2-w/2,FL+25)}
  else if(ch){g.font='9px "Press Start 2P",monospace';g.fillStyle='#3BFF6B';const msg='RELEASE IN THE GREEN!';g.fillText(msg,W/2-g.measureText(msg).width/2,FL+25)}}
 function f(){requestAnimationFrame(f);if(!on)return;upd();draw()}f();
-c.tabIndex=0;c.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();c.setPointerCapture(e.pointerId);start()});c.addEventListener('pointerup',e=>{e.preventDefault();shoot()});c.addEventListener('pointercancel',()=>shoot());c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('click',e=>e.stopPropagation());
+const A=c.closest('.arena');A.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{A.setPointerCapture(e.pointerId)}catch(_){}start()});A.addEventListener('pointerup',e=>{e.preventDefault();shoot()});A.addEventListener('pointercancel',()=>shoot());A.addEventListener('contextmenu',e=>e.preventDefault());A.addEventListener('selectstart',e=>e.preventDefault());A.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});A.addEventListener('click',e=>e.stopPropagation());c.addEventListener('click',e=>e.stopPropagation());
 const inView=()=>{const r=c.getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.4},typing=()=>/INPUT|TEXTAREA/.test(document.activeElement.tagName);
 addEventListener('keydown',e=>{if(e.code!=='Space'||typing()||!inView())return;e.preventDefault();if(!e.repeat)start()});
 addEventListener('keyup',e=>{if(e.code==='Space'&&ch){e.preventDefault();shoot()}});
 })();
+const GL={Python:'Py',Java:'Jv',JS:'JS',Go:'Go',C:'C',SQL:'DB',PyTorch:'PT',TensorFlow:'TF',YOLOv8:'YO',ByteTrack:'BT',OpenCV:'CV',Pandas:'Pd',Spring:'Sp',Angular:'Ng',React:'Re',FastAPI:'FA',Postgres:'PG',Docker:'Dk'};
+document.querySelectorAll('.slots span').forEach((el,i)=>{el.dataset.g=GL[el.textContent]||el.textContent.slice(0,2);el.style.setProperty('--i',i%6)});
 </script>
 </body>
 </html>
